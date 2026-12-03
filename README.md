@@ -2,6 +2,8 @@
 
 A multiset bus between zkVM proofs.
 
+> **Disclaimer:** this is a personal project, not meant to be used in production. It has not been audited, and its main preset (`LtHashGoldilocks`) has no published security analysis. Its API and output may change without notice.
+
 Each proof puts entries on the bus (`prove`) or takes them off (`assume`). The buses of several proofs are combined (`merge`) in any order and any grouping. Once every bus taking part has been combined, the result is zero if and only if every entry that was proven was assumed exactly as many times. Collisions are the only exception, and they are computationally infeasible.
 
 Typical use: split a computation across several proofs and check, when aggregating them, that what one proof consumes is exactly what another produced.
