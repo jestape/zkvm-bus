@@ -1,0 +1,10 @@
+[package]
+name        = "zkvm-bus-zisk-guest"
+version     = "0.1.0"
+edition     = "2024"
+publish     = false
+description = "ZisK's guest for the zkVM tests and benchmarks of zkvm-bus: runs zkvm-bus-program."
+
+[dependencies]
+ziskos                = { git = "https://github.com/0xPolygonHermez/zisk.git", tag = "v1.4.0-alpha" }
+zkvm-bus-program = { path = "../../program" }

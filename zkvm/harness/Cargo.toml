@@ -1,0 +1,9 @@
+[package]
+name        = "zkvm-bus-harness"
+version     = "0.1.0"
+edition     = "2024"
+publish     = false
+description = "The tests and benchmarks of zkvm-bus inside a zkVM, for any zkVM that implements its Zkvm trait."
+
+[dependencies]
+zkvm-bus-program = { path = "../program" }

@@ -1,0 +1,34 @@
+[package]
+name         = "zkvm-bus"
+version      = "0.1.0"
+edition      = "2024"
+license      = "MIT OR Apache-2.0"
+rust-version = "1.96"
+description  = "A multiset bus between zkVM proofs: prove/assume entries, merge, check zero."
+readme       = "README.md"
+keywords     = ["zkvm", "multiset-hash", "lthash", "zero-knowledge", "no-std"]
+categories   = ["cryptography", "no-std"]
+# The zkVM tests and benchmarks are separate packages, not part of the crate.
+exclude      = ["zkvm/"]
+
+[dependencies]
+thiserror = { version = "2", default-features = false }
+
+[target.'cfg(all(target_os = "zkvm", target_vendor = "zisk"))'.dependencies]
+ziskos = { git = "https://github.com/0xPolygonHermez/zisk.git", tag = "v1.4.0-alpha" }
+
+[target.'cfg(not(all(target_os = "zkvm", target_vendor = "zisk")))'.dependencies]
+keccak = "0.1.6"
+
+[dev-dependencies]
+blake3   = "1"
+proptest = "1"
+sha3     = "0.10"
+
+[lints.rust]
+unexpected_cfgs               = { level = "warn", check-cfg = ['cfg(target_vendor, values("zisk"))'] }
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+pedantic                 = { level = "warn", priority = -1 }
+doc_markdown             = "allow"

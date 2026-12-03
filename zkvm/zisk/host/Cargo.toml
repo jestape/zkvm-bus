@@ -1,0 +1,29 @@
+[package]
+name        = "zkvm-bus-zisk"
+version     = "0.1.0"
+edition     = "2024"
+publish     = false
+description = "The zkVM tests and benchmarks of zkvm-bus on ZisK (cargo test, cargo bench)."
+
+[dependencies]
+zkvm-bus-harness = { path = "../../harness" }
+zisk-sdk              = { git = "https://github.com/0xPolygonHermez/zisk.git", tag = "v1.4.0-alpha" }
+
+[build-dependencies]
+zisk-sdk = { git = "https://github.com/0xPolygonHermez/zisk.git", tag = "v1.4.0-alpha" }
+
+# TEMPORARY: ZisK with `zisk_sdk::run` returning the run's profile (cost
+# breakdown), which `Zisk` reads; not in a ZisK release yet. Expects a clone
+# of ZisK with that change next to this repository (`../zisk`). Remove once
+# ZisK releases it, and bump the tag above.
+[patch."https://github.com/0xPolygonHermez/zisk.git"]
+zisk-sdk = { path = "../../../../zisk/sdk" }
+
+[[bench]]
+name    = "cost"
+harness = false
+
+# The tests run ZisK's emulator and the native reference: optimize the
+# dependencies (not this crate), or they take minutes.
+[profile.dev.package."*"]
+opt-level = 3
