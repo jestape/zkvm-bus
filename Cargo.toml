@@ -6,6 +6,7 @@ license      = "MIT OR Apache-2.0"
 rust-version = "1.96"
 description  = "A multiset bus between zkVM proofs: prove/assume entries, merge, check zero."
 readme       = "README.md"
+repository   = "https://github.com/jestape/zkvm-bus"
 keywords     = ["zkvm", "multiset-hash", "lthash", "zero-knowledge", "no-std"]
 categories   = ["cryptography", "no-std"]
 # The zkVM tests and benchmarks are separate packages, not part of the crate.
